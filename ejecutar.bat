@@ -1,6 +1,6 @@
 @echo off
 REM ============================================================
-REM  Ejecuta la prueba E2E de SauceDemo y genera el reporte Serenity
+REM  Ejecuta la prueba E2E de SauceDemo y genera el reporte Serenity BDD
 REM  Uso: ejecutar.bat            (modo headless)
 REM       ejecutar.bat visible    (muestra el navegador)
 REM ============================================================
@@ -13,16 +13,20 @@ set NODE_OPTIONS=--use-system-ca
 set HEADLESS=true
 if /I "%1"=="visible" set HEADLESS=false
 
-call mvnw.cmd -B clean verify -Dplaywright.headless=%HEADLESS%
+if not exist "node_modules" (
+    call npm ci || exit /b 1
+)
+call npm run browsers || exit /b 1
+
+call npm test
 set RESULTADO=%ERRORLEVEL%
 
 if exist "target\site\serenity\index.html" (
-    if exist "reportes\serenity" rmdir /s /q "reportes\serenity"
+    if exist "reportes" rmdir /s /q "reportes"
     xcopy /e /i /q /y "target\site\serenity" "reportes\serenity" >nul
     if exist "target\cucumber-reports" xcopy /e /i /q /y "target\cucumber-reports" "reportes\cucumber" >nul
     echo.
     echo Reporte Serenity: %CD%\reportes\serenity\index.html
-    echo Resumen:          %CD%\reportes\serenity\serenity-summary.html
 )
 
 exit /b %RESULTADO%

@@ -1,1 +1,194 @@
-[{"line":3,"uri":"classpath:features/compra/compra_productos.feature","id":"flujo-de-compra-en-saucedemo","keyword":"Característica","name":"Flujo de compra en SauceDemo","description":"  Como cliente de la tienda SauceDemo\n  Quiero comprar productos agregándolos al carrito\n  Para recibir la confirmación de mi pedido","elements":[{"line":8,"type":"background","keyword":"Antecedentes","name":"","description":"","steps":[{"keyword":"Dado ","line":9,"match":{"location":"com.saucedemo.stepdefinitions.CompraStepDefinitions.seAutentica(java.lang.String,java.lang.String,java.lang.String)","arguments":[{"val":"\"Jose\"","offset":4},{"val":"\"standard_user\"","offset":52},{"val":"\"secret_sauce\"","offset":84}]},"name":"que \"Jose\" se autentica en SauceDemo con el usuario \"standard_user\" y la contraseña \"secret_sauce\"","result":{"duration":54266005000,"status":"passed"}}]},{"start_timestamp":"2026-12-08T03:51:26.034Z","line":12,"id":"flujo-de-compra-en-saucedemo;compra-exitosa-de-dos-productos-hasta-la-confirmación-del-pedido","type":"scenario","keyword":"Escenario","name":"Compra exitosa de dos productos hasta la confirmación del pedido","description":"","steps":[{"keyword":"Cuando ","line":13,"match":{"location":"com.saucedemo.stepdefinitions.CompraStepDefinitions.agregaProductos(java.util.List)"},"name":"agrega al carrito los productos","result":{"duration":1231247500,"status":"passed"},"rows":[{"cells":["Sauce Labs Backpack"]},{"cells":["Sauce Labs Bike Light"]}]},{"keyword":"Y ","line":16,"match":{"location":"com.saucedemo.stepdefinitions.CompraStepDefinitions.visualizaCarrito()"},"name":"visualiza el carrito de compras","result":{"duration":502229000,"status":"passed"}},{"keyword":"Entonces ","line":17,"match":{"location":"com.saucedemo.stepdefinitions.CompraStepDefinitions.deberiaVerProductos(java.util.List)"},"name":"debería ver en el carrito los productos","result":{"duration":283280100,"status":"passed"},"rows":[{"cells":["Sauce Labs Backpack"]},{"cells":["Sauce Labs Bike Light"]}]},{"keyword":"Cuando ","line":20,"match":{"location":"com.saucedemo.stepdefinitions.CompraStepDefinitions.completaFormulario(java.util.List)"},"name":"completa el formulario de compra con los datos","result":{"duration":1681445100,"status":"passed"},"rows":[{"cells":["nombre","apellido","codigoPostal"]},{"cells":["Jose","Padilla","050001"]}]},{"keyword":"Y ","line":23,"match":{"location":"com.saucedemo.stepdefinitions.CompraStepDefinitions.finalizaCompra()"},"name":"finaliza la compra","result":{"duration":324662400,"status":"passed"}},{"keyword":"Entonces ","line":24,"match":{"location":"com.saucedemo.stepdefinitions.CompraStepDefinitions.deberiaVerConfirmacion(java.lang.String)","arguments":[{"val":"\"THANK YOU FOR YOUR ORDER\"","offset":39}]},"name":"debería ver el mensaje de confirmación \"THANK YOU FOR YOUR ORDER\"","result":{"duration":67699900,"status":"passed"}}],"before":[{"match":{"location":"com.saucedemo.stepdefinitions.Hooks.prepararEscenario()"},"result":{"duration":137490800,"status":"passed"}}],"after":[{"match":{"location":"net.serenitybdd.cucumber.actors.StageDirector.endTheAct()"},"result":{"duration":286269900,"status":"passed"}}],"tags":[{"name":"@E2E"},{"name":"@Compra"},{"name":"@Exitoso"}]}],"tags":[{"name":"@E2E","type":"Tag","location":{"line":2,"column":1}},{"name":"@Compra","type":"Tag","location":{"line":2,"column":6}}]}]
+[
+  {
+    "description": "  Como cliente de la tienda SauceDemo\n  Quiero comprar productos agregándolos al carrito\n  Para recibir la confirmación de mi pedido",
+    "elements": [
+      {
+        "description": "",
+        "id": "flujo-de-compra-en-saucedemo;compra-exitosa-de-dos-productos-hasta-la-confirmación-del-pedido",
+        "keyword": "Escenario",
+        "line": 12,
+        "name": "Compra exitosa de dos productos hasta la confirmación del pedido",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 7652776099
+            },
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 9,
+            "name": "que \"Jose\" se autentica en SauceDemo con el usuario \"standard_user\" y la contraseña \"secret_sauce\"",
+            "match": {
+              "location": "features\\step_definitions\\compra.steps.ts:13"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 664067499
+            },
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "Sauce Labs Backpack"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "Sauce Labs Bike Light"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Cuando ",
+            "line": 13,
+            "name": "agrega al carrito los productos",
+            "match": {
+              "location": "features\\step_definitions\\compra.steps.ts:19"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 305524600
+            },
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 16,
+            "name": "visualiza el carrito de compras",
+            "match": {
+              "location": "features\\step_definitions\\compra.steps.ts:27"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 87588900
+            },
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "Sauce Labs Backpack"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "Sauce Labs Bike Light"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Entonces ",
+            "line": 17,
+            "name": "debería ver en el carrito los productos",
+            "match": {
+              "location": "features\\step_definitions\\compra.steps.ts:32"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 692367500
+            },
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "nombre",
+                      "apellido",
+                      "codigoPostal"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "Jose",
+                      "Padilla",
+                      "050001"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "Cuando ",
+            "line": 20,
+            "name": "completa el formulario de compra con los datos",
+            "match": {
+              "location": "features\\step_definitions\\compra.steps.ts:37"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 292509999
+            },
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 23,
+            "name": "finaliza la compra",
+            "match": {
+              "location": "features\\step_definitions\\compra.steps.ts:49"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 80920100
+            },
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 24,
+            "name": "debería ver el mensaje de confirmación \"THANK YOU FOR YOUR ORDER\"",
+            "match": {
+              "location": "features\\step_definitions\\compra.steps.ts:54"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 44652099
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@E2E",
+            "line": 2
+          },
+          {
+            "name": "@Compra",
+            "line": 2
+          },
+          {
+            "name": "@Exitoso",
+            "line": 11
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "flujo-de-compra-en-saucedemo",
+    "line": 3,
+    "keyword": "Característica",
+    "name": "Flujo de compra en SauceDemo",
+    "tags": [
+      {
+        "name": "@E2E",
+        "line": 2
+      },
+      {
+        "name": "@Compra",
+        "line": 2
+      }
+    ],
+    "uri": "features\\compra\\compra_productos.feature"
+  }
+]

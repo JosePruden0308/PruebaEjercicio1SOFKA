@@ -156,13 +156,7 @@ vite.config.ts.timestamp-*
 .nx/workspace-data
 .nx/migrate-runs
 
-# Java / Maven
+# Pruebas / IDE
 target/
-*.class
 .idea/
-*.iml
 .vscode/
-.classpath
-.project
-.settings/
-!.mvn/wrapper/maven-wrapper.properties

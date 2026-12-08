@@ -1,0 +1,37 @@
+{
+  "name": "prueba-saucedemo-e2e",
+  "version": "1.0.0",
+  "description": "Prueba E2E del flujo de compra en SauceDemo con Serenity/JS (Serenity BDD) + Playwright + Cucumber en TypeScript",
+  "private": true,
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "clean": "rimraf target",
+    "lint": "tsc --noEmit",
+    "browsers": "playwright install chromium",
+    "test": "node scripts/ejecutar-pruebas.js",
+    "test:update-serenity": "serenity-bdd update",
+    "test:acceptance": "cucumber-js",
+    "test:report": "serenity-bdd run --features ./features --destination ./target/site/serenity --project \"Prueba E2E SauceDemo - Serenity/JS + Playwright\""
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0",
+    "@serenity-js/assertions": "^3.49.1",
+    "@serenity-js/console-reporter": "^3.49.1",
+    "@serenity-js/core": "^3.49.1",
+    "@serenity-js/cucumber": "^3.49.1",
+    "@serenity-js/playwright": "^3.49.1",
+    "@serenity-js/serenity-bdd": "^3.49.1",
+    "@serenity-js/web": "^3.49.1",
+    "@types/node": "^26.6.11",
+    "playwright": "~1.65.2",
+    "rimraf": "^6.1.4",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

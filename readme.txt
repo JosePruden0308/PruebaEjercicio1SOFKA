@@ -1,14 +1,16 @@
 ================================================================================
  PRUEBA TÉCNICA - EJERCICIO 1
  Prueba funcional automatizada E2E del flujo de compra en https://www.saucedemo.com/
- Framework: Serenity BDD 5.3.11 + Playwright (Java) + Cucumber (Gherkin en español)
+ Lenguaje: TypeScript
+ Framework: Serenity/JS 3.49 (Serenity BDD para JavaScript/TypeScript)
+            + Playwright 1.65 + Cucumber 13 (Gherkin en español)
  Patrón de diseño: Screenplay
 ================================================================================
 
 1. ALCANCE DE LA PRUEBA
 --------------------------------------------------------------------------------
-El escenario automatizado (src/test/resources/features/compra/compra_productos.feature)
-cubre el flujo completo solicitado:
+El escenario automatizado (features/compra/compra_productos.feature) cubre el
+flujo completo solicitado:
   a) Autenticarse con el usuario "standard_user" y password "secret_sauce".
   b) Agregar dos productos al carrito ("Sauce Labs Backpack" y "Sauce Labs Bike Light")
      y validar que el contador del carrito muestre 2.
@@ -19,13 +21,13 @@ cubre el flujo completo solicitado:
 
 2. REQUISITOS PREVIOS
 --------------------------------------------------------------------------------
-  - Java JDK 17 o superior (probado con JDK 25). Variable JAVA_HOME configurada.
-  - Conexión a Internet (descarga de dependencias Maven, navegador Chromium de
-    Playwright y acceso a https://www.saucedemo.com/).
+  - Node.js 20 o superior (probado con Node.js 26) y npm.
+  - Java 17 o superior: SOLO para generar el reporte HTML de Serenity BDD
+    (Serenity/JS usa el generador oficial de reportes de Serenity BDD, que es
+    una herramienta Java). La automatización en sí está 100% en TypeScript.
+  - Conexión a Internet (dependencias npm, navegador Chromium de Playwright,
+    generador de reportes de Serenity BDD y acceso a https://www.saucedemo.com/).
   - Git (para clonar el repositorio).
-  - NO es necesario instalar Maven: el proyecto incluye Maven Wrapper (mvnw / mvnw.cmd).
-  - NO es necesario instalar navegadores: Playwright descarga Chromium
-    automáticamente en la primera ejecución.
 
 3. PASO A PASO DE EJECUCIÓN
 --------------------------------------------------------------------------------
@@ -33,76 +35,83 @@ cubre el flujo completo solicitado:
             git clone https://github.com/JosePrudo/PruebaSauceDemo.git
             cd PruebaSauceDemo
 
-  Paso 2. Ejecutar la prueba con el script incluido:
+  Paso 2. Ejecutar la prueba con el script incluido (instala dependencias,
+          instala el navegador, ejecuta la prueba y genera el reporte):
             Windows:      ejecutar.bat
-            Linux/macOS:  chmod +x ejecutar.sh mvnw && ./ejecutar.sh
+            Linux/macOS:  chmod +x ejecutar.sh && ./ejecutar.sh
 
           Para ver el navegador durante la ejecución (modo visible):
             Windows:      ejecutar.bat visible
             Linux/macOS:  ./ejecutar.sh visible
 
-          Alternativa sin script (mismo resultado):
-            Windows:      mvnw.cmd clean verify
-            Linux/macOS:  ./mvnw clean verify
-            Modo visible: agregar -Dplaywright.headless=false
+          Alternativa con comandos npm (mismo resultado):
+            npm ci
+            npm run browsers
+            npm test
+          Modo visible: definir la variable de entorno HEADLESS=false antes de
+          "npm test".
 
   Paso 3. Revisar el resultado en consola. Al finalizar debe mostrarse:
-            Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
-            BUILD SUCCESS
+            ✓ Execution successful
+            Flujo de compra en SauceDemo: 1 successful, 1 total
 
   Paso 4. Abrir el reporte generado por Serenity BDD en un navegador:
-            - Reporte interactivo:   target/site/serenity/index.html
-            - Resumen de una página: target/site/serenity/serenity-summary.html
+            - target/site/serenity/index.html
           Los scripts ejecutar.bat / ejecutar.sh además copian el reporte a:
             - reportes/serenity/index.html
             - reportes/cucumber/cucumber.json
 
-4. REPORTE INCLUIDO EN EL REPOSITORIO
+4. COMANDOS NPM DISPONIBLES
+--------------------------------------------------------------------------------
+  npm test                  Limpia, ejecuta la prueba y genera el reporte Serenity BDD
+                            (el reporte se genera aunque la prueba falle)
+  npm run test:acceptance   Solo ejecuta los escenarios Cucumber
+  npm run test:report       Solo genera el reporte a partir de los resultados
+  npm run browsers          Instala el navegador Chromium de Playwright
+  npm run lint              Verificación de tipos de TypeScript (tsc --noEmit)
+
+5. REPORTE INCLUIDO EN EL REPOSITORIO
 --------------------------------------------------------------------------------
 La carpeta "reportes/" contiene el reporte de la última ejecución exitosa
-(Serenity BDD con capturas de pantalla de cada acción y reporte JSON de Cucumber),
-para que pueda revisarse sin necesidad de ejecutar el proyecto.
+(Serenity BDD con una captura de pantalla por cada interacción y el reporte
+JSON de Cucumber), para que pueda revisarse sin necesidad de ejecutar el proyecto.
 
-5. ESTRUCTURA DEL PROYECTO
+6. ESTRUCTURA DEL PROYECTO
 --------------------------------------------------------------------------------
-  pom.xml                                   Dependencias y plugins (failsafe + serenity-maven-plugin)
+  package.json                              Dependencias y scripts npm
+  tsconfig.json                             Configuración de TypeScript
+  cucumber.js                               Configuración de Cucumber (formatter Serenity/JS)
   ejecutar.bat / ejecutar.sh                Scripts de ejecución y copia de reportes
-  mvnw / mvnw.cmd / .mvn/                   Maven Wrapper
-  src/test/resources/
-    features/compra/compra_productos.feature  Escenario BDD en Gherkin (español)
-    serenity.conf                             Configuración Serenity y Playwright
-    junit-platform.properties                 Configuración Cucumber (plugin Serenity)
-  src/test/java/com/saucedemo/
-    runners/CucumberTestSuite.java          Runner JUnit Platform + Cucumber
-    stepdefinitions/                        Definición de pasos y Hooks (escenario/actor)
-    tasks/                                  Tareas Screenplay: Autenticarse, AgregarProductos,
-                                            VerCarrito, CompletarFormularioCompra, FinalizarCompra
-    questions/                              Preguntas: ProductosEnCarrito, MensajeConfirmacion
-    userinterfaces/                         Localizadores (Targets) de cada página
-    models/DatosComprador.java              Datos del formulario de compra
+  scripts/ejecutar-pruebas.js               Orquesta prueba + reporte
+  features/
+    compra/compra_productos.feature         Escenario BDD en Gherkin (español)
+    step_definitions/compra.steps.ts        Definición de pasos
+    support/serenity.config.ts              Configuración Serenity/JS, Playwright y reportes
+  src/screenplay/
+    tasks/                                  Tareas: Autenticarse, AgregarProductos, VerCarrito,
+                                            CompletarFormularioCompra, FinalizarCompra
+    questions/                              Preguntas: ProductosEnCarrito, ContadorCarrito,
+                                            MensajeConfirmacion
+    ui/                                     Localizadores (PageElement) de cada página
+    models/DatosComprador.ts                Datos del formulario de compra
   reportes/                                 Evidencia/reporte de la última ejecución
 
-6. CONFIGURACIÓN OPCIONAL
+7. CONFIGURACIÓN OPCIONAL (variables de entorno)
 --------------------------------------------------------------------------------
-  - Navegador: en serenity.conf -> playwright.browsertype = chromium | firefox | webkit
-    (o por línea de comandos: -Dplaywright.browsertype=firefox).
-  - Capturas: serenity.take.screenshots = FOR_EACH_ACTION (una captura por acción).
+  - HEADLESS=false                     Muestra el navegador durante la ejecución.
+  - BROWSER=chromium|firefox|webkit    Navegador a usar (por defecto chromium).
+                                       Para firefox/webkit instalarlo antes con:
+                                       npx playwright install firefox webkit
 
-7. SOLUCIÓN DE PROBLEMAS
+8. SOLUCIÓN DE PROBLEMAS
 --------------------------------------------------------------------------------
-  - ¿Por qué aparece "selenium-api" entre las librerías descargadas?
-    El navegador se controla 100% con Playwright (PlaywrightCast,
-    BrowseTheWebWithPlaywright y las interacciones del paquete
-    net.serenitybdd.screenplay.playwright). serenity-core declara selenium-api
-    como dependencia interna obligatoria, pero el proyecto no la usa: no hay
-    WebDriver ni ChromeDriver, y el módulo serenity-screenplay-webdriver está
-    excluido en el pom.xml.
-  - "Failed to install browsers" / "unable to get local issuer certificate":
-    ocurre detrás de proxies corporativos que inspeccionan SSL. Los scripts
-    definen NODE_OPTIONS=--use-system-ca para que Playwright use los
-    certificados del sistema. Si se ejecuta Maven directamente, definir antes:
+  - "unable to get local issuer certificate" al instalar el navegador o el
+    generador de reportes: ocurre detrás de proxies corporativos que inspeccionan
+    SSL. Los scripts definen NODE_OPTIONS=--use-system-ca para que Node.js use
+    los certificados del sistema. Si se ejecuta npm directamente, definir antes:
       Windows (PowerShell): $env:NODE_OPTIONS="--use-system-ca"
       Windows (cmd):        set NODE_OPTIONS=--use-system-ca
       Linux/macOS:          export NODE_OPTIONS=--use-system-ca
-  - Instalar manualmente los navegadores de Playwright:
-      mvnw.cmd exec:java -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install chromium" -Dexec.classpathScope=test
+  - "java" no reconocido al generar el reporte: instalar Java 17+ y verificar
+    que esté en el PATH o en JAVA_HOME. La prueba se ejecuta igual; solo el
+    reporte HTML requiere Java.
