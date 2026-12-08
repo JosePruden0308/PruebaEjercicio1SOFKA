@@ -1,0 +1,74 @@
+================================================================================
+ CONCLUSIONES Y HALLAZGOS - EJERCICIO 1
+ Prueba E2E del flujo de compra en https://www.saucedemo.com/
+================================================================================
+
+1. RESULTADO DE LA EJECUCIÓN
+--------------------------------------------------------------------------------
+  - Escenarios ejecutados: 1 | Exitosos: 1 | Fallidos: 0 | Errores: 0
+  - Pasos BDD ejecutados: 7 de 7 exitosos.
+  - Tiempo aproximado del escenario: 45-70 segundos (incluye arranque del navegador).
+  - El flujo completo de compra funciona correctamente con el usuario
+    "standard_user": autenticación, agregado de 2 productos, visualización del
+    carrito, diligenciamiento del formulario y confirmación del pedido.
+  - Evidencia: reportes/serenity/index.html (una captura de pantalla por acción).
+
+2. HALLAZGOS
+--------------------------------------------------------------------------------
+  H1. Diferencia en el texto de confirmación:
+      El enunciado indica "THANK YOU FOR YOUR ORDER", pero la aplicación muestra
+      "Thank you for your order!" (capitalización distinta y signo de admiración).
+      La validación se implementó sin distinguir mayúsculas/minúsculas y
+      admitiendo el "!" final, de modo que valida el mensaje real sin generar
+      falsos negativos. Se recomienda alinear el criterio de aceptación con el
+      texto real de la aplicación.
+
+  H2. El sitio expone atributos "data-test" estables en todos los elementos del
+      flujo (username, password, login-button, inventory-item, shopping-cart-link,
+      checkout, firstName, lastName, postalCode, continue, finish, complete-header).
+      Se utilizaron como localizadores, lo que da robustez frente a cambios de
+      estilos o textos.
+
+  H3. Los botones "Add to cart" no tienen un identificador genérico por producto;
+      se localizan combinando el contenedor del producto con su nombre visible
+      ([data-test='inventory-item']:has(...:text-is('<nombre>'))), lo que permite
+      parametrizar el producto desde el archivo .feature.
+
+  H4. El contador del carrito (badge) se actualiza inmediatamente al agregar
+      productos y refleja la cantidad correcta (2).
+
+  H5. Hallazgo de entorno: en redes corporativas con inspección SSL la descarga
+      automática de navegadores de Playwright falla con "unable to get local
+      issuer certificate". Se solucionó con NODE_OPTIONS=--use-system-ca, que ya
+      está incluido en los scripts de ejecución.
+
+  H6. El sitio no requiere esperas explícitas largas; las esperas automáticas de
+      Playwright (auto-wait) junto con WaitUntil de Serenity en los puntos de
+      transición de página fueron suficientes, sin uso de Thread.sleep.
+
+3. DECISIONES DE DISEÑO
+--------------------------------------------------------------------------------
+  - Serenity BDD + Playwright mediante el módulo oficial
+    "serenity-screenplay-playwright", con el patrón Screenplay:
+      Actor -> Tareas (Tasks) -> Interacciones (Click, Enter, Open, WaitUntil)
+      Preguntas (Questions) para las validaciones.
+  - Cucumber con Gherkin en español para que el escenario sea legible por
+    negocio; los productos y datos del comprador se parametrizan en el .feature.
+  - Validaciones en cada etapa: contador del carrito = 2, productos del carrito,
+    título "Checkout: Overview" tras el formulario y mensaje final de confirmación.
+  - Reporte Serenity (interactivo + resumen de una página) generado
+    automáticamente en la fase post-integration-test de Maven.
+  - Maven Wrapper para que el revisor no necesite instalar Maven.
+
+4. CONCLUSIONES
+--------------------------------------------------------------------------------
+  - El flujo E2E de compra de SauceDemo cumple con el comportamiento esperado.
+  - El patrón Screenplay hace que la automatización sea mantenible y reutilizable:
+    agregar nuevos escenarios (p. ej. otros usuarios o productos) solo requiere
+    nuevas filas/escenarios en el .feature.
+  - Playwright aporta ejecución rápida y estable gracias a su auto-wait, y
+    Serenity BDD aporta documentación viva con evidencias paso a paso.
+  - Recomendaciones: ampliar la cobertura con escenarios negativos (usuario
+    bloqueado "locked_out_user", formulario incompleto), validar totales e
+    impuestos en el resumen de compra y ejecutar en múltiples navegadores
+    (chromium, firefox, webkit) dentro de un pipeline CI.
