@@ -1,14 +1,14 @@
 ================================================================================
  CONCLUSIONES Y HALLAZGOS - EJERCICIO 1
  Prueba E2E del flujo de compra en https://www.saucedemo.com/
- TypeScript + Serenity/JS (Serenity BDD) + Playwright + Cucumber
+ TypeScript + Serenity/JS (Serenity BDD) + Playwright Test + playwright-bdd
 ================================================================================
 
 1. RESULTADO DE LA EJECUCIÓN
 --------------------------------------------------------------------------------
   - Escenarios ejecutados: 1 | Exitosos: 1 | Fallidos: 0
   - Pasos BDD ejecutados: 7 de 7 exitosos (21 interacciones y validaciones).
-  - Tiempo aproximado del escenario: 10-15 segundos.
+  - Tiempo aproximado del escenario: 15-20 segundos.
   - El flujo completo de compra funciona correctamente con el usuario
     "standard_user": autenticación, agregado de 2 productos, visualización del
     carrito, diligenciamiento del formulario y confirmación del pedido.
@@ -53,15 +53,23 @@
   H7. No se requirieron esperas fijas: el auto-wait de Playwright junto con
       Wait.until de Serenity/JS en las transiciones de página fue suficiente.
 
+  H8. Integración con VS Code: el Test Explorer (extensión oficial de
+      Playwright) solo reconoce pruebas de Playwright Test, no de cucumber-js.
+      Por eso se usa playwright-bdd, que convierte los .feature en pruebas de
+      Playwright (.features-gen) sin perder el Gherkin. Además, Serenity/JS
+      resuelve sus módulos desde el directorio actual y el Test Explorer ejecuta
+      desde la raíz del workspace; se fija el directorio del proyecto en
+      playwright.config.ts para que funcione desde cualquier ubicación.
+
 3. DECISIONES DE DISEÑO
 --------------------------------------------------------------------------------
   - TypeScript con Serenity/JS, la implementación de Serenity BDD para
-    JavaScript/TypeScript, integrada con Playwright mediante
-    @serenity-js/playwright (BrowseTheWebWithPlaywright).
+    JavaScript/TypeScript, integrada con Playwright Test mediante
+    @serenity-js/playwright-test (fixtures actorCalled / serenity).
   - Patrón Screenplay:
       Actor -> Tareas (Task.where) -> Interacciones (Navigate, Enter, Click, Wait)
       Preguntas (Text.of / Text.ofAll) y validaciones con Ensure.
-  - Cucumber con Gherkin en español para que el escenario sea legible por
+  - Gherkin en español (playwright-bdd) para que el escenario sea legible por
     negocio; los productos y datos del comprador se parametrizan en el .feature.
   - Validaciones en cada etapa: título "Products" tras el login, contador del
     carrito = 2, productos del carrito, título "Checkout: Overview" tras el

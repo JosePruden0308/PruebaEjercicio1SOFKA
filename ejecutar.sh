@@ -22,7 +22,7 @@ if [ -f target/site/serenity/index.html ]; then
   rm -rf reportes
   mkdir -p reportes
   cp -r target/site/serenity reportes/serenity
-  [ -d target/cucumber-reports ] && cp -r target/cucumber-reports reportes/cucumber
+  [ -d target/playwright-report ] && cp -r target/playwright-report reportes/playwright
   echo ""
   echo "Reporte Serenity: $(pwd)/reportes/serenity/index.html"
 fi

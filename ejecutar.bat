@@ -24,7 +24,7 @@ set RESULTADO=%ERRORLEVEL%
 if exist "target\site\serenity\index.html" (
     if exist "reportes" rmdir /s /q "reportes"
     xcopy /e /i /q /y "target\site\serenity" "reportes\serenity" >nul
-    if exist "target\cucumber-reports" xcopy /e /i /q /y "target\cucumber-reports" "reportes\cucumber" >nul
+    if exist "target\playwright-report" xcopy /e /i /q /y "target\playwright-report" "reportes\playwright" >nul
     echo.
     echo Reporte Serenity: %CD%\reportes\serenity\index.html
 )

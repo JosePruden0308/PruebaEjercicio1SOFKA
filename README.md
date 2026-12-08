@@ -3,7 +3,7 @@ Repositorio para practicar automatización con página de Sawcedemo y con Sereni
 
 ## Ejercicio 1 – Prueba E2E del flujo de compra
 
-Automatización en **TypeScript** con **Serenity/JS (Serenity BDD) + Playwright + Cucumber**, usando el patrón **Screenplay**.
+Automatización en **TypeScript** con **Serenity/JS (Serenity BDD) + Playwright Test + playwright-bdd (Gherkin)**, usando el patrón **Screenplay**. Se puede ejecutar desde el **Test Explorer de VS Code** con la extensión oficial de Playwright.
 
 Flujo cubierto en https://www.saucedemo.com/:
 1. Autenticación con `standard_user` / `secret_sauce`

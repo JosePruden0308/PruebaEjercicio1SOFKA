@@ -8,25 +8,27 @@
     "node": ">=20"
   },
   "scripts": {
+    "postinstall": "bddgen",
     "clean": "rimraf target",
     "lint": "tsc --noEmit",
+    "bddgen": "bddgen",
     "browsers": "playwright install chromium",
     "test": "node scripts/ejecutar-pruebas.js",
     "test:update-serenity": "serenity-bdd update",
-    "test:acceptance": "cucumber-js",
+    "test:acceptance": "bddgen && playwright test",
     "test:report": "serenity-bdd run --features ./features --destination ./target/site/serenity --project \"Prueba E2E SauceDemo - Serenity/JS + Playwright\""
   },
   "devDependencies": {
-    "@cucumber/cucumber": "^13.3.0",
+    "@playwright/test": "~1.65.2",
     "@serenity-js/assertions": "^3.49.1",
     "@serenity-js/console-reporter": "^3.49.1",
     "@serenity-js/core": "^3.49.1",
-    "@serenity-js/cucumber": "^3.49.1",
     "@serenity-js/playwright": "^3.49.1",
+    "@serenity-js/playwright-test": "^3.49.1",
     "@serenity-js/serenity-bdd": "^3.49.1",
     "@serenity-js/web": "^3.49.1",
     "@types/node": "^26.6.11",
-    "playwright": "~1.65.2",
+    "playwright-bdd": "^9.2.1",
     "rimraf": "^6.1.4",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"

@@ -160,3 +160,5 @@ vite.config.ts.timestamp-*
 target/
 .idea/
 .vscode/
+# Pruebas generadas por playwright-bdd a partir de los .feature
+.features-gen/

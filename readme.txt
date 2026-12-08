@@ -3,7 +3,7 @@
  Prueba funcional automatizada E2E del flujo de compra en https://www.saucedemo.com/
  Lenguaje: TypeScript
  Framework: Serenity/JS 3.49 (Serenity BDD para JavaScript/TypeScript)
-            + Playwright 1.65 + Cucumber 13 (Gherkin en español)
+            + Playwright Test 1.65 + playwright-bdd 9 (Gherkin en español)
  Patrón de diseño: Screenplay
 ================================================================================
 
@@ -52,21 +52,39 @@ flujo completo solicitado:
           "npm test".
 
   Paso 3. Revisar el resultado en consola. Al finalizar debe mostrarse:
-            ✓ Execution successful
-            Flujo de compra en SauceDemo: 1 successful, 1 total
+            1 passed
 
   Paso 4. Abrir el reporte generado por Serenity BDD en un navegador:
             - target/site/serenity/index.html
-          Los scripts ejecutar.bat / ejecutar.sh además copian el reporte a:
+          También se genera el reporte HTML nativo de Playwright:
+            - target/playwright-report/index.html
+          Los scripts ejecutar.bat / ejecutar.sh además copian los reportes a:
             - reportes/serenity/index.html
-            - reportes/cucumber/cucumber.json
+            - reportes/playwright/index.html
+
+  EJECUCIÓN DESDE VS CODE (Test Explorer)
+  ----------------------------------------
+  1. Instalar la extensión oficial "Playwright Test for VS Code"
+     (ms-playwright.playwright).
+  2. Ejecutar una vez "npm ci" (genera automáticamente las pruebas a partir de
+     los .feature en la carpeta .features-gen mediante "bddgen").
+  3. Abrir la vista Testing (Test Explorer): aparecerá
+     "features/compra/compra_productos.feature.spec.js" > "Flujo de compra en
+     SauceDemo" > "Compra exitosa de dos productos...". Ejecutar o depurar con
+     el botón de play. Con la opción "Show browser" de la extensión se ve el
+     navegador.
+  4. Si se modifica un archivo .feature, regenerar las pruebas con
+     "npm run bddgen" y refrescar el Test Explorer.
+  Nota: desde Test Explorer se generan los resultados en target/site/serenity;
+  para construir el reporte HTML de Serenity ejecutar luego "npm run test:report".
 
 4. COMANDOS NPM DISPONIBLES
 --------------------------------------------------------------------------------
   npm test                  Limpia, ejecuta la prueba y genera el reporte Serenity BDD
                             (el reporte se genera aunque la prueba falle)
-  npm run test:acceptance   Solo ejecuta los escenarios Cucumber
+  npm run test:acceptance   Genera las pruebas desde los .feature y las ejecuta con Playwright
   npm run test:report       Solo genera el reporte a partir de los resultados
+  npm run bddgen            Regenera las pruebas a partir de los .feature
   npm run browsers          Instala el navegador Chromium de Playwright
   npm run lint              Verificación de tipos de TypeScript (tsc --noEmit)
 
@@ -74,19 +92,19 @@ flujo completo solicitado:
 --------------------------------------------------------------------------------
 La carpeta "reportes/" contiene el reporte de la última ejecución exitosa
 (Serenity BDD con una captura de pantalla por cada interacción y el reporte
-JSON de Cucumber), para que pueda revisarse sin necesidad de ejecutar el proyecto.
+HTML de Playwright), para que pueda revisarse sin necesidad de ejecutar el proyecto.
 
 6. ESTRUCTURA DEL PROYECTO
 --------------------------------------------------------------------------------
   package.json                              Dependencias y scripts npm
   tsconfig.json                             Configuración de TypeScript
-  cucumber.js                               Configuración de Cucumber (formatter Serenity/JS)
+  playwright.config.ts                      Configuración Playwright, playwright-bdd y Serenity/JS
   ejecutar.bat / ejecutar.sh                Scripts de ejecución y copia de reportes
   scripts/ejecutar-pruebas.js               Orquesta prueba + reporte
   features/
     compra/compra_productos.feature         Escenario BDD en Gherkin (español)
     step_definitions/compra.steps.ts        Definición de pasos
-    support/serenity.config.ts              Configuración Serenity/JS, Playwright y reportes
+    support/fixtures.ts                     Une los fixtures de Serenity/JS y playwright-bdd
   src/screenplay/
     tasks/                                  Tareas: Autenticarse, AgregarProductos, VerCarrito,
                                             CompletarFormularioCompra, FinalizarCompra
@@ -99,12 +117,12 @@ JSON de Cucumber), para que pueda revisarse sin necesidad de ejecutar el proyect
 7. CONFIGURACIÓN OPCIONAL (variables de entorno)
 --------------------------------------------------------------------------------
   - HEADLESS=false                     Muestra el navegador durante la ejecución.
-  - BROWSER=chromium|firefox|webkit    Navegador a usar (por defecto chromium).
-                                       Para firefox/webkit instalarlo antes con:
-                                       npx playwright install firefox webkit
 
 8. SOLUCIÓN DE PROBLEMAS
 --------------------------------------------------------------------------------
+  - El Test Explorer no muestra la prueba: verificar que esté instalada la
+    extensión "Playwright Test for VS Code", ejecutar "npm ci" o "npm run bddgen"
+    y pulsar "Refresh Tests" en la vista Testing.
   - "unable to get local issuer certificate" al instalar el navegador o el
     generador de reportes: ocurre detrás de proxies corporativos que inspeccionan
     SSL. Los scripts definen NODE_OPTIONS=--use-system-ca para que Node.js use
