@@ -7,7 +7,6 @@
 --------------------------------------------------------------------------------
   - Escenarios ejecutados: 1 | Exitosos: 1 | Fallidos: 0 | Errores: 0
   - Pasos BDD ejecutados: 7 de 7 exitosos.
-  - Tiempo aproximado del escenario: 45-70 segundos (incluye arranque del navegador).
   - El flujo completo de compra funciona correctamente con el usuario
     "standard_user": autenticación, agregado de 2 productos, visualización del
     carrito, diligenciamiento del formulario y confirmación del pedido.

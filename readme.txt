@@ -90,6 +90,13 @@ para que pueda revisarse sin necesidad de ejecutar el proyecto.
 
 7. SOLUCIÓN DE PROBLEMAS
 --------------------------------------------------------------------------------
+  - ¿Por qué aparece "selenium-api" entre las librerías descargadas?
+    El navegador se controla 100% con Playwright (PlaywrightCast,
+    BrowseTheWebWithPlaywright y las interacciones del paquete
+    net.serenitybdd.screenplay.playwright). serenity-core declara selenium-api
+    como dependencia interna obligatoria, pero el proyecto no la usa: no hay
+    WebDriver ni ChromeDriver, y el módulo serenity-screenplay-webdriver está
+    excluido en el pom.xml.
   - "Failed to install browsers" / "unable to get local issuer certificate":
     ocurre detrás de proxies corporativos que inspeccionan SSL. Los scripts
     definen NODE_OPTIONS=--use-system-ca para que Playwright use los
