@@ -22,11 +22,13 @@ call npm test
 set RESULTADO=%ERRORLEVEL%
 
 if exist "target\site\serenity\index.html" (
-    if exist "reportes" rmdir /s /q "reportes"
+    if exist "reportes\serenity" rmdir /s /q "reportes\serenity"
+    if exist "reportes\playwright" rmdir /s /q "reportes\playwright"
     xcopy /e /i /q /y "target\site\serenity" "reportes\serenity" >nul
     if exist "target\playwright-report" xcopy /e /i /q /y "target\playwright-report" "reportes\playwright" >nul
     echo.
     echo Reporte Serenity: %CD%\reportes\serenity\index.html
+    echo Videos:           %CD%\reportes\videos
 )
 
 exit /b %RESULTADO%

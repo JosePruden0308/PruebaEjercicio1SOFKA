@@ -61,6 +61,10 @@ flujo completo solicitado:
           Los scripts ejecutar.bat / ejecutar.sh además copian los reportes a:
             - reportes/serenity/index.html
             - reportes/playwright/index.html
+          Video de evidencia de cada ejecución (se conservan todos, con fecha y hora):
+            - reportes/videos/AAAA-MM-DD_HH-MM-SS_<prueba>.webm
+          El video de la última ejecución también queda en
+          target/test-results/<prueba>/video.webm y dentro del reporte de Playwright.
 
   EJECUCIÓN DESDE VS CODE (Test Explorer)
   ----------------------------------------
@@ -75,8 +79,9 @@ flujo completo solicitado:
      navegador.
   4. Si se modifica un archivo .feature, regenerar las pruebas con
      "npm run bddgen" y refrescar el Test Explorer.
-  Nota: desde Test Explorer se generan los resultados en target/site/serenity;
-  para construir el reporte HTML de Serenity ejecutar luego "npm run test:report".
+  Nota: desde Test Explorer se generan los resultados en target/site/serenity
+  y el video en target/test-results/<prueba>/video.webm; para construir el
+  reporte HTML de Serenity ejecutar luego "npm run test:report".
 
 4. COMANDOS NPM DISPONIBLES
 --------------------------------------------------------------------------------
@@ -117,6 +122,12 @@ HTML de Playwright), para que pueda revisarse sin necesidad de ejecutar el proye
 7. CONFIGURACIÓN OPCIONAL (variables de entorno)
 --------------------------------------------------------------------------------
   - HEADLESS=false                     Muestra el navegador durante la ejecución.
+  - SLOW_MO=<milisegundos>             Pausa entre cada acción en el navegador
+                                       (por defecto 1200 = 1.2 segundos;
+                                       SLOW_MO=0 para ejecutar sin pausa).
+
+  Evidencia en video: está activada para todas las ejecuciones
+  (use.video = 'on' en playwright.config.ts, resolución 1280x720, formato .webm).
 
 8. SOLUCIÓN DE PROBLEMAS
 --------------------------------------------------------------------------------

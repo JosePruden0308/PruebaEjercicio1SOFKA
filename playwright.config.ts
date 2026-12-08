@@ -12,6 +12,9 @@ import { defineBddConfig } from 'playwright-bdd';
 const raizProyecto = __dirname;
 const carpetaSerenity = path.join(raizProyecto, 'target', 'site', 'serenity');
 
+// Pausa entre cada acción en el navegador (ms). Se puede cambiar con la variable de entorno SLOW_MO.
+const esperaEntrePasos = Number(process.env.SLOW_MO ?? 1200);
+
 // Genera pruebas de Playwright a partir de los .feature (carpeta .features-gen),
 // lo que permite ejecutarlas desde el Test Explorer de VS Code.
 const testDir = defineBddConfig({
@@ -22,7 +25,7 @@ const testDir = defineBddConfig({
 export default defineConfig<SerenityFixtures, SerenityWorkerFixtures>({
     testDir,
     outputDir: path.join(raizProyecto, 'target', 'test-results'),
-    timeout: 60_000,
+    timeout: 180_000,
     fullyParallel: false,
     workers: 1,
     reporter: [
@@ -39,10 +42,13 @@ export default defineConfig<SerenityFixtures, SerenityWorkerFixtures>({
         baseURL: 'https://www.saucedemo.com',
         headless: process.env.HEADLESS !== 'false',
         defaultActorName: 'Jose',
+        interactionTimeout: 15_000,
         crew: [
             Photographer.whoWill(TakePhotosOfInteractions),
         ],
         trace: 'retain-on-failure',
+        video: { mode: 'on', size: { width: 1280, height: 720 } },
+        launchOptions: { slowMo: esperaEntrePasos },
     },
     projects: [
         { name: 'chromium', use: { ...devices['Desktop Chrome'] } },

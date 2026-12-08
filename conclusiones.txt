@@ -8,12 +8,14 @@
 --------------------------------------------------------------------------------
   - Escenarios ejecutados: 1 | Exitosos: 1 | Fallidos: 0
   - Pasos BDD ejecutados: 7 de 7 exitosos (21 interacciones y validaciones).
-  - Tiempo aproximado del escenario: 15-20 segundos.
+  - Tiempo aproximado del escenario: 45 segundos (incluye una pausa
+    configurada de 1.2 segundos entre cada acción, para que la evidencia en
+    video sea fácil de seguir).
   - El flujo completo de compra funciona correctamente con el usuario
     "standard_user": autenticación, agregado de 2 productos, visualización del
     carrito, diligenciamiento del formulario y confirmación del pedido.
   - Evidencia: reportes/serenity/index.html (una captura de pantalla por
-    interacción).
+    interacción) y un video .webm por ejecución en reportes/videos.
 
 2. HALLAZGOS
 --------------------------------------------------------------------------------

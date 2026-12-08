@@ -19,12 +19,13 @@ npm test
 RESULTADO=$?
 
 if [ -f target/site/serenity/index.html ]; then
-  rm -rf reportes
+  rm -rf reportes/serenity reportes/playwright
   mkdir -p reportes
   cp -r target/site/serenity reportes/serenity
   [ -d target/playwright-report ] && cp -r target/playwright-report reportes/playwright
   echo ""
   echo "Reporte Serenity: $(pwd)/reportes/serenity/index.html"
+  echo "Videos:           $(pwd)/reportes/videos"
 fi
 
 exit $RESULTADO
