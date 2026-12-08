@@ -57,9 +57,11 @@
       Playwright) solo reconoce pruebas de Playwright Test, no de cucumber-js.
       Por eso se usa playwright-bdd, que convierte los .feature en pruebas de
       Playwright (.features-gen) sin perder el Gherkin. Además, Serenity/JS
-      resuelve sus módulos desde el directorio actual y el Test Explorer ejecuta
-      desde la raíz del workspace; se fija el directorio del proyecto en
-      playwright.config.ts para que funcione desde cualquier ubicación.
+      resuelve rutas y módulos desde el directorio actual y el Test Explorer
+      ejecuta desde la raíz del workspace; por eso en playwright.config.ts el
+      reporter, el fotógrafo y las carpetas de salida se configuran con
+      instancias y rutas absolutas (cambiar el directorio con process.chdir
+      rompe la ruta relativa del config que envía la extensión).
 
 3. DECISIONES DE DISEÑO
 --------------------------------------------------------------------------------
