@@ -48,9 +48,19 @@ export default defineConfig<SerenityFixtures, SerenityWorkerFixtures>({
         ],
         trace: 'retain-on-failure',
         video: { mode: 'on', size: { width: 1280, height: 720 } },
-        launchOptions: { slowMo: esperaEntrePasos },
+        launchOptions: { slowMo: esperaEntrePasos, args: ['--window-size=1280,720'] },
     },
     projects: [
-        { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+        {
+            name: 'chromium',
+            use: {
+                ...devices['Desktop Chrome'],
+                // Sin viewport ni deviceScaleFactor emulados: Chromium usa la escala real de la pantalla.
+                // Emular una escala distinta (p. ej. 100 % en un monitor al 150 %) hace que el navegador
+                // parpadee en cada captura de pantalla que toma Serenity.
+                viewport: null,
+                deviceScaleFactor: undefined,
+            },
+        },
     ],
 });
