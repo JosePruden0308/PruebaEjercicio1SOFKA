@@ -129,11 +129,22 @@ HTML de Playwright), para que pueda revisarse sin necesidad de ejecutar el proye
   Evidencia en video: está activada para todas las ejecuciones
   (use.video = 'on' en playwright.config.ts, resolución 1280x720, formato .webm).
 
+  Escala de pantalla: el navegador NO emula viewport ni deviceScaleFactor
+  (viewport: null en playwright.config.ts); usa la escala real de Windows
+  (p. ej. 150 %) con una ventana de 1280x720. Por eso las capturas de Serenity
+  se guardan a la resolución real de la pantalla (p. ej. 1899x939 al 150 %).
+
 8. SOLUCIÓN DE PROBLEMAS
 --------------------------------------------------------------------------------
   - El Test Explorer no muestra la prueba: verificar que esté instalada la
     extensión "Playwright Test for VS Code", ejecutar "npm ci" o "npm run bddgen"
     y pulsar "Refresh Tests" en la vista Testing.
+  - El navegador parpadea en cada paso: ocurre cuando Playwright emula una
+    escala distinta a la de la pantalla (p. ej. 100 % en un monitor configurado
+    al 150 %) y Serenity toma una captura tras cada interacción. Ya está
+    corregido con viewport: null y deviceScaleFactor: undefined en el proyecto
+    "chromium" de playwright.config.ts; no volver a activar el viewport ni el
+    deviceScaleFactor de devices['Desktop Chrome'].
   - "unable to get local issuer certificate" al instalar el navegador o el
     generador de reportes: ocurre detrás de proxies corporativos que inspeccionan
     SSL. Los scripts definen NODE_OPTIONS=--use-system-ca para que Node.js use
